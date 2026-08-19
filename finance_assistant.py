@@ -4,10 +4,6 @@ from datetime import datetime
 
 FILE = "finance_data.json"
 
-
-# -----------------------------
-# Load and Save Data
-# -----------------------------
 def load_data():
     if os.path.exists(FILE):
         with open(FILE, "r") as f:
@@ -19,10 +15,6 @@ def save_data(data):
     with open(FILE, "w") as f:
         json.dump(data, f, indent=4)
 
-
-# -----------------------------
-# Add Transaction
-# -----------------------------
 def add_transaction(data):
     print("\n--- Add Transaction ---")
 
@@ -55,10 +47,6 @@ def add_transaction(data):
 
     print("Transaction added successfully!")
 
-
-# -----------------------------
-# View Transactions
-# -----------------------------
 def view_transactions(data):
     print("\n--- Transaction History ---")
 
@@ -73,10 +61,6 @@ def view_transactions(data):
         print(f"   Category    : {transaction['category']}")
         print(f"   Description : {transaction['description']}")
 
-
-# -----------------------------
-# Financial Summary
-# -----------------------------
 def financial_summary(data):
     income = sum(
         t["amount"] for t in data
@@ -107,9 +91,7 @@ def financial_summary(data):
         print("Good! You are maintaining a positive balance.")
 
 
-# -----------------------------
-# Category-wise Expenses
-# -----------------------------
+
 def category_analysis(data):
     expenses = {}
 
@@ -132,9 +114,6 @@ def category_analysis(data):
         print(f"{category:<20} ₹{amount:.2f}")
 
 
-# -----------------------------
-# Financial Advice
-# -----------------------------
 def financial_advice(data):
     income = sum(
         t["amount"] for t in data
@@ -171,7 +150,6 @@ def financial_advice(data):
         print("Excellent!")
         print("You are maintaining a healthy savings rate.")
 
-    # Find highest expense category
     categories = {}
 
     for t in data:
@@ -189,10 +167,6 @@ def financial_advice(data):
             f"'{highest}' with ₹{categories[highest]:.2f}."
         )
 
-
-# -----------------------------
-# Main Menu
-# -----------------------------
 def main():
     data = load_data()
 
@@ -232,7 +206,5 @@ def main():
         else:
             print("Invalid choice. Please try again.")
 
-
-# Start program
 if __name__ == "__main__":
     main()
